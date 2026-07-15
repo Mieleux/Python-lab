@@ -1,0 +1,29 @@
+#python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.env/
+.venv/
+
+#Jupyter Notebook
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+
+#OS
+.DS_Store
+.mypy_cache/
+
+
+#Django
+db.sqlite3
+
+
+#logs
+*.log

@@ -1,0 +1,56 @@
+services:
+
+  pandas:
+    build:
+      context: ./pandas-lab
+    container_name: pandas
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./pandas-lab:/workspace
+    command: >
+      jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser --ServerApp.token=''
+      --ServerApp.password='' 
+      
+    
+    restart: unless-stopped
+    tty : true
+
+  fastapi:
+    build:
+      context: ./fastapi-lab
+    container_name: fastapi
+    volumes:
+      - ./fastapi-lab:/workspace
+    ports:
+      - "8000:8000"
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+    tty : true
+  django:
+    build:
+      context: ./django-lab
+    container_name: django
+    volumes:
+      - ./django-lab:/workspace
+    ports:
+      - "9000:8000"
+    command: python manage.py runserver 0.0.0.0:8000
+    tty : true
+  scraping:
+    build:
+      context: ./scraping-lab
+    container_name: scraping
+    volumes:
+      - ./scraping-lab:/workspace
+    command: tail -f /dev/null
+    tty : true
+  selenium:
+    build:
+      context: ./selenium-lab
+    container_name: selenium
+    volumes:
+      - ./selenium-lab:/workspace
+    command: tail -f /dev/null
+    tty : true
+    
